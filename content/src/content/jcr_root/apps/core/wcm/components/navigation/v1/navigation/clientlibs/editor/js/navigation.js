@@ -19,6 +19,7 @@
     var DIALOG_CONTENT_SELECTOR = ".cmp-navigation__editor";
     var COLLECT_ALL_PAGES_SELECTOR = DIALOG_CONTENT_SELECTOR + ' coral-checkbox[name="./collectAllPages"]';
     var STRUCTURE_DEPTH_SELECTOR = DIALOG_CONTENT_SELECTOR + ' coral-numberinput[name="./structureDepth"]';
+    var FIELD_WRAPPER_SELECTOR = ".coral-Form-fieldwrapper";
 
     $(window).adaptTo("foundation-registry").register("foundation.adapters", {
         type: "foundation-toggleable",
@@ -31,11 +32,11 @@
                 },
                 show: function() {
                     toggleable.adaptTo("foundation-field").setDisabled(false);
-                    toggleable.parent().show();
+                    toggleable.closest(FIELD_WRAPPER_SELECTOR).show();
                 },
                 hide: function() {
                     toggleable.adaptTo("foundation-field").setDisabled(true);
-                    toggleable.parent().hide();
+                    toggleable.closest(FIELD_WRAPPER_SELECTOR).hide();
                 }
             };
         }
@@ -43,7 +44,11 @@
 
     function toggleStructureDepth(collectAllPages) {
         if (collectAllPages) {
-            Coral.commons.ready(document.querySelector(STRUCTURE_DEPTH_SELECTOR), function(structureDepth) {
+            var structureDepth = document.querySelector(STRUCTURE_DEPTH_SELECTOR);
+            if (!structureDepth) {
+                return;
+            }
+            Coral.commons.ready(structureDepth, function(structureDepth) {
                 if (collectAllPages.checked) {
                     $(structureDepth).adaptTo("foundation-toggleable").hide();
                 } else {
