@@ -125,9 +125,7 @@ public class NavigationIT extends AuthorBaseUITest {
         NavigationEditDialog editDialog = navigation.getEditDialog();
 
         assertTrue(editDialog.isCollectAllPagesChecked(), "Collect All Page should be checked by default");
-        //TODO: In Spectrum UI Structure Depth input is visible even though Collect All Pages is checked.
-        // Enable this when that issue gets resolved
-        //assertTrue(!editDialog.isStructureDepthVisible(), "Structure depth input should not be visible");
+        assertTrue(!editDialog.isStructureDepthVisible(), "Structure depth input should not be visible");
         editDialog.setNavigationRoot(page1path);
         Commons.saveConfigureDialog();
 
@@ -151,9 +149,7 @@ public class NavigationIT extends AuthorBaseUITest {
         NavigationEditDialog editDialog = navigation.getEditDialog();
 
         assertTrue(editDialog.isCollectAllPagesChecked(), "Collect All Page should be checked by default");
-        //TODO: In Spectrum UI Structure Depth input is visible even though Collect All Pages is checked.
-        // Enable this when that issue gets resolved
-        //assertTrue(!editDialog.isStructureDepthVisible(), "Structure depth input should not be visible");
+        assertTrue(!editDialog.isStructureDepthVisible(), "Structure depth input should not be visible");
         editDialog.setNavigationRoot(page1path);
         editDialog.setStructureStart("0");
         Commons.saveConfigureDialog();
